@@ -8,17 +8,21 @@ const BlogList = () => {
  const {searchTerm} = useContext(BlogContext)
 
   const [blogs, setBlogs] = useState([]);
+  const [isLoding,setIsloding] = useState(true)
   const [showBlogs, setShowBlogs] = useState(6);
   console.log(blogs)
 
   useEffect(() => {
     fetch("https://meta-blog-final-liart.vercel.app/blogs")
       .then((res) => res.json())
-      .then((data) => setBlogs(data.blogs))
+      .then((data) =>{
+         setBlogs(data.blogs)
+         setIsloding(false)
+      })
       .catch((error) => console.error("error fatching blog data", +error));
   }, []);
 
-  
+  if(isLoding) return <div>...Loading</div>
 
   // filter blog
   const FilterBlogs =
