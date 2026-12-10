@@ -1,80 +1,55 @@
-
 import React, { useContext, useEffect, useState } from "react";
+import { data } from "react-router";
 import BlogsCard from "./BlogsCard";
 import { BlogContext } from "../../context/BlogContext";
 
-const API_URL = "https://meta-blog-final-liart.vercel.app";
-
 const BlogList = () => {
-  const { searchTerm } = useContext(BlogContext);
+  // todo context search
+ const {searchTerm} = useContext(BlogContext)
 
   const [blogs, setBlogs] = useState([]);
   const [showBlogs, setShowBlogs] = useState(6);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  console.log(blogs)
 
   useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        setLoading(true);
-
-        const response = await fetch(`${API_URL}/blogs`);
-
-        if (!response.ok) {
-          throw new Error(`HTTP Error: ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        setBlogs(data.blogs || []);
-      } catch (error) {
-        console.error("Error fetching blogs:", error);
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
+    fetch("https://meta-blog-final-liart.vercel.app/blogs")
+      .then((res) => res.json())
+      .then((data) => setBlogs(data.blogs))
+      .catch((error) => console.error("error fatching blog data", +error));
   }, []);
 
-  // Search filter
-  const filteredBlogs = blogs.filter((blog) => {
-    const search = (searchTerm || "").toLowerCase();
+  
 
-    return (
-      blog.title?.toLowerCase().includes(search) ||
-      blog.description?.toLowerCase().includes(search) ||
-      blog.author?.name?.toLowerCase().includes(search)
+  // filter blog
+  const FilterBlogs =
+    blogs.filter((blog) =>
+      blog.title.toLowerCase().includes(searchTerm.toLowerCase()),
+    ) ||
+    blogs.filter((blog) =>
+      blog.description.toLowerCase().includes(searchTerm.toLowerCase()),
+    ) ||
+    blogs.filter((blog) =>
+      blog.author?.name.toLowerCase().includes(searchTerm.toLowerCase()),
     );
-  });
 
   const handleMoreBlogs = () => {
     setShowBlogs((prev) => prev + 3);
   };
 
-  if (loading) return <p>Loading blogs...</p>;
-
-  if (error) return <p>Error: {error}</p>;
-
   return (
-    <div className="container mx-auto">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        {filteredBlogs.slice(0, showBlogs).map((blog) => (
-          <BlogsCard key={blog._id} blog={blog} />
+    <div className=" container mx-auto">
+      <div className=" grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        {FilterBlogs.slice(0,showBlogs).map((blog, index) => (
+          <BlogsCard key={index} blog={blog} />
         ))}
       </div>
-
-      {showBlogs < filteredBlogs.length && (
-        <div className="mt-6 text-center">
-          <button
-            onClick={handleMoreBlogs}
-            className="bg-secondary text-white py-2 px-6 rounded-md"
-          >
-            View More
-          </button>
-        </div>
-      )}
+      {
+        showBlogs < FilterBlogs.length && (
+            <div className=" mt-6 text-center">
+                <button onClick={handleMoreBlogs} className=" bg-secondary text-white hover:bg-secondary/80 py-2 px-6 rounded-md transition-all duration-300 cursor-pointer hover:text-white/70">View Moro</button>
+            </div>
+        )
+      }
     </div>
   );
 };
