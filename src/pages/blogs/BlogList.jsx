@@ -14,7 +14,7 @@ const BlogList = () => {
   console.log(blogs)
 
   useEffect(() => {
-    fetch("http://localhost:3030/blogs")
+    fetch("https://meta-blog-final-dusky.vercel.app/blogs")
       .then((res) => res.json())
       .then((data) =>{
          setBlogs(data.blogs)

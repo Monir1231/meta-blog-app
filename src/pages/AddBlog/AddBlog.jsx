@@ -24,7 +24,7 @@ const AddBlog = () => {
       }
       
      try {
-      const response = await axios.post(`http://localhost:3030/blogs/add-blog`,BlogData)
+      const response = await axios.post(`https://meta-blog-final-dusky.vercel.app/blogs/add-blog`,BlogData)
       console.log(response.data)
       if(response){
         alert('post add succedfull')

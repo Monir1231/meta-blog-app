@@ -5,9 +5,10 @@ import Reveal from "../../animation/Reveal";
 
 const ManageBlog = () => {
   const [blogs, setBlogs] = useState([]);
+  console.log(blogs)
 
   useEffect(() => {
-    fetch("http://localhost:3030/blogs")
+    fetch("https://meta-blog-final-dusky.vercel.app/blogs")
       .then((res) => res.json())
       .then((data) => setBlogs(data.blogs))
       .catch((error) => console.error("error fatching blog data", +error));
@@ -16,7 +17,7 @@ const ManageBlog = () => {
   const handleDelete = async (id) => {
     if (window.confirm(`are you sure for delete`)) {
       try {
-        await axios.delete(`http://localhost:3030/blogs/${id}`);
+        await axios.delete(`https://meta-blog-final-dusky.vercel.app/blogs/${id}`);
         setBlogs(blogs.filter((blog) => blog._id !== id));
         alert(`Blog deleted succedful`);
       } catch (error) {
