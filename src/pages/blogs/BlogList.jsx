@@ -9,7 +9,7 @@ const BlogList = () => {
 
   const [blogs, setBlogs] = useState([]);
   const [showBlogs, setShowBlogs] = useState(6);
-  // console.log(blogs)
+  console.log(blogs)
 
   useEffect(() => {
     fetch("https://meta-blog-final-liart.vercel.app/blogs")
