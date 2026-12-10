@@ -7,7 +7,7 @@ const ManageBlog = () => {
   const [blogs, setBlogs] = useState([]);
 
   useEffect(() => {
-    fetch("https://meta-blog-final-liart.vercel.app/blogs")
+    fetch("http://localhost:3030/blogs")
       .then((res) => res.json())
       .then((data) => setBlogs(data.blogs))
       .catch((error) => console.error("error fatching blog data", +error));
@@ -16,7 +16,7 @@ const ManageBlog = () => {
   const handleDelete = async (id) => {
     if (window.confirm(`are you sure for delete`)) {
       try {
-        await axios.delete(`https://meta-blog-final-liart.vercel.app/blogs/${id}`);
+        await axios.delete(`http://localhost:3030/blogs/${id}`);
         setBlogs(blogs.filter((blog) => blog._id !== id));
         alert(`Blog deleted succedful`);
       } catch (error) {

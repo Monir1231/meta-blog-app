@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { data } from "react-router";
 import BlogsCard from "./BlogsCard";
 import { BlogContext } from "../../context/BlogContext";
+import Loading from "../../components/Loading";
 
 const BlogList = () => {
   // todo context search
@@ -13,7 +14,7 @@ const BlogList = () => {
   console.log(blogs)
 
   useEffect(() => {
-    fetch("https://meta-blog-final-liart.vercel.app/blogs")
+    fetch("http://localhost:3030/blogs")
       .then((res) => res.json())
       .then((data) =>{
          setBlogs(data.blogs)
@@ -22,8 +23,7 @@ const BlogList = () => {
       .catch((error) => console.error("error fatching blog data", +error));
   }, []);
 
-  if(isLoding) return <div>...Loading</div>
-
+  if(isLoding) return <Loading/>
   // filter blog
   const FilterBlogs =
     blogs.filter((blog) =>

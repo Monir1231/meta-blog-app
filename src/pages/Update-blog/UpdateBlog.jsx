@@ -29,7 +29,7 @@ const UpdateBlog = () => {
     };
    
     try {
-         const response = await axios.put(`https://meta-blog-final-liart.vercel.app/blogs/${id}`,blogData);
+         const response = await axios.put(`http://localhost:3030/blogs/${id}`,blogData);
          if(response.status === 200){
             alert(`Blog update succedfull`)
             reset()
@@ -44,7 +44,7 @@ const UpdateBlog = () => {
   useEffect(() => {
     const FatchSingleBlog = async () => {
       try {
-        const response = await axios.get(`https://meta-blog-final-liart.vercel.app/blogs/${id}`);
+        const response = await axios.get(`http://localhost:3030/blogs/${id}`);
         // console.log(response.data.blog);
         const blog = response.data.blog;
 

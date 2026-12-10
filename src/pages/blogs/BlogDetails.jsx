@@ -8,7 +8,7 @@ const BlogDetails = () => {
      const [blog, setBlog] = useState([]);
     
           useEffect(() => {
-             fetch(`https://meta-blog-final-liart.vercel.app/blogs/${id}`)
+             fetch(`http://localhost:3030/blogs/${id}`)
                .then((res) => res.json())
                .then((data) => setBlog(data.blog)
                
